@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    /* Temel Ayarlar */
+    "target": "ES2022",
+    "module": "CommonJS", 
+    "lib": ["ESNext"],
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+
+    /* Inversify & Reflect-metadata İçin Gerekli (Kritik!) */
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+
+    /* Tip Kontrolü */
+    "strict": true,
+    "skipLibCheck": true,
+    "noUncheckedIndexedAccess": true,
+
+    /* Çıktı Ayarları */
+    "sourceMap": true,
+    "declaration": true
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist", "**/*.test.ts"]
+}
