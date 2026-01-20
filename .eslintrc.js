@@ -1,14 +1,14 @@
 module.exports = {
-  "env": {
-    "browser": true,
-    "es2021": true
+  env: {
+    browser: true,
+    es2021: true,
+    node: true,
   },
-  "extends": ["eslint:recommended", "plugin:@typescript-eslint/recommended"], // TypeScript için gerekli
-  "parser": "@typescript-eslint/parser", // TypeScript için gerekli
-  "parserOptions": {
-    "ecmaVersion": 12,
-    "sourceType": "module"
+  extends: ["eslint:recommended", "plugin:@typescript-eslint/recommended"],
+  parser: "@typescript-eslint/parser",
+  parserOptions: {
+    ecmaVersion: 12,
+    sourceType: "module",
   },
-  "rules": {
-  }
+  rules: {},
 };

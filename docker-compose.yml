@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: activity-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: activityuser
+      POSTGRES_PASSWORD: sena2002nur
+      POSTGRES_DB: activitydb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - activity-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: activity-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - activity-network
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: activity-backend
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DATABASE_URL: postgresql://activityuser:sena2002nur@postgres:5432/activitydb
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: your-super-secret-jwt-key-change-this
+      JWT_EXPIRES_IN: 7d
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - activity-network
+    command: sh -c "npx prisma migrate deploy && npm run dev"
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  activity-network:
+    driver: bridge
